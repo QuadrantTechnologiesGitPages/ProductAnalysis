@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEPS vs Ceipal: Redefining Talent Management</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .presentation-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .slide {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 60px;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideIn 0.8s forwards;
+        }
+
+        .slide:nth-child(2) { animation-delay: 0.2s; }
+        .slide:nth-child(3) { animation-delay: 0.4s; }
+        .slide:nth-child(4) { animation-delay: 0.6s; }
+
+        @keyframes slideIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: 3.5em;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+            margin-bottom: 40px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        h2 {
+            font-size: 2.5em;
+            color: #2d3748;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+            position: relative;
+        }
+
+        h3 {
+            font-size: 1.8em;
+            color: #4a5568;
+            margin: 30px 0 20px 0;
+            font-weight: 600;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin: 40px 0;
+        }
+
+        .company-card {
+            background: linear-gradient(145deg, #f7fafc, #ffffff);
+            border-radius: 15px;
+            padding: 35px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .company-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .ceipal-card {
+            border-color: #fc8181;
+            background: linear-gradient(145deg, #fff5f5, #ffffff);
+        }
+
+        .teps-card {
+            border-color: #68d391;
+            background: linear-gradient(145deg, #f0fff4, #ffffff);
+        }
+
+        .company-label {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1.1em;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .ceipal-label {
+            background: linear-gradient(135deg, #fc8181, #f56565);
+            color: white;
+        }
+
+        .teps-label {
+            background: linear-gradient(135deg, #68d391, #48bb78);
+            color: white;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-list li {
+            padding: 12px 0;
+            padding-left: 35px;
+            position: relative;
+            line-height: 1.6;
+            color: #4a5568;
+        }
+
+        .feature-list li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #edf2f7, #e2e8f0);
+            border-left: 5px solid #667eea;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 30px 0;
+            font-size: 1.1em;
+            color: #2d3748;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 30px 0;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        .comparison-table td {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            background: white;
+            vertical-align: top;
+        }
+
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .comparison-table tr:hover td {
+            background: #f7fafc;
+        }
+
+        .dimension-label {
+            font-weight: 700;
+            color: #2d3748;
+            background: linear-gradient(135deg, #edf2f7, #e2e8f0);
+            padding: 8px 15px;
+            border-radius: 8px;
+            display: inline-block;
+        }
+
+        strong {
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .key-question {
+            background: linear-gradient(135deg, #faf089, #f6e05e);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-style: italic;
+            font-size: 1.15em;
+            color: #744210;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(250, 240, 137, 0.3);
+        }
+
+        .nav-dots {
+            position: fixed;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+        }
+
+        .nav-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            margin: 10px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-dot:hover,
+        .nav-dot.active {
+            background: white;
+            transform: scale(1.5);
+        }
+
+        @media (max-width: 768px) {
+            .slide {
+                padding: 30px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            h2 {
+                font-size: 1.8em;
+            }
+            
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .comparison-table {
+                font-size: 0.9em;
+            }
+            
+            .nav-dots {
+                display: none;
+            }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 20px rgba(102, 126, 234, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(102, 126, 234, 0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="nav-dots">
+        <div class="nav-dot active" onclick="scrollToSlide(0)"></div>
+        <div class="nav-dot" onclick="scrollToSlide(1)"></div>
+        <div class="nav-dot" onclick="scrollToSlide(2)"></div>
+        <div class="nav-dot" onclick="scrollToSlide(3)"></div>
+    </div>
+
+    <div class="presentation-container">
+        <!-- Slide 1: Title and Overview -->
+        <div class="slide">
+            <h1>Ceipal vs TEPS: Two Visions for Talent Management</h1>
+            
+            <div class="comparison-grid">
+                <div class="company-card ceipal-card">
+                    <span class="company-label ceipal-label">Ceipal</span>
+                    <h3>"Tracking & Automation"</h3>
+                    <ul class="feature-list">
+                        <li>Built for staffing agencies to <strong>record and push volume</strong>: parse resumes, send mass mails, track submittals, report placements</li>
+                        <li><strong>Mindset</strong>: Add features as separate modules (resume parser here, campaign tool there)</li>
+                        <li><strong>AI role</strong>: Bolt-on helper (ranking, keyword search, some automation)</li>
+                        <li><strong>Value promise</strong>: "We help recruiters process more candidates, faster."</li>
+                    </ul>
+                </div>
+
+                <div class="company-card teps-card pulse">
+                    <span class="company-label teps-label">TEPS (Us)</span>
+                    <h3>"Engagement & Intelligence"</h3>
+                    <ul class="feature-list">
+                        <li>Built for enterprises to <strong>verify, connect, and intelligently engage</strong>: deduplicate, validate, match, personalize, predict</li>
+                        <li><strong>Mindset</strong>: Design AI as the <strong>fabric</strong> of the system, not an add-on</li>
+                        <li><strong>AI role</strong>: Native orchestrator (intake verification, contextual search, personalized comms, predictive analytics)</li>
+                        <li><strong>Value promise</strong>: "We help organizations trust their candidate data and make smarter, faster placement decisions."</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: The Fine Line -->
+        <div class="slide">
+            <h2>The Fine Line: Different Questions, Different Answers</h2>
+            
+            <div class="highlight-box">
+                <p>The distinction between Ceipal and TEPS isn't just about features—it's about the fundamental questions each platform asks.</p>
+            </div>
+
+            <div class="key-question">
+                <strong>Ceipal asks:</strong> <em>How do we track and automate recruiter workflows?</em>
+            </div>
+
+            <div class="key-question" style="background: linear-gradient(135deg, #68d391, #48bb78); color: white;">
+                <strong>TEPS asks:</strong> <em>How do we create trustable data, intelligent engagement, and predictive placement across the whole talent ecosystem?</em>
+            </div>
+
+            <p style="text-align: center; margin-top: 40px; font-size: 1.2em; color: #4a5568;">
+                This fundamental difference in philosophy drives every design decision, feature priority, and user experience choice.
+            </p>
+        </div>
+
+        <!-- Slide 3: Detailed Comparison Table -->
+        <div class="slide">
+            <h2>Side-by-Side: Where the Differences Matter</h2>
+            
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th style="width: 20%;">Dimension</th>
+                        <th style="width: 40%;">Ceipal ATS – What It Does Today</th>
+                        <th style="width: 40%;">TEPS – A Different Intent</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="dimension-label">Core Engine</span></td>
+                        <td>Essentially a rules-driven ATS with AI layered in for search and ranking. Useful, but feels like a patchwork.</td>
+                        <td>Designed AI-first: deduplication, verification, and personalization are built into the core. Fewer manual fixes and cleaner, trustworthy data from day one.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="dimension-label">User Experience</span></td>
+                        <td>Recruiters get a centralized dashboard, but the interface is cluttered and menu-heavy. New users often find it unintuitive and slow when data volumes grow.</td>
+                        <td>Persona-first approach. Leaders, Bench Sales, HR, and Referrers each get dashboards tailored to their workflows—the system adapts to people, not the other way around.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="dimension-label">Resume Handling</span></td>
+                        <td>Parses bulk resumes and fills fields, but struggles with unstructured formats and duplicates. Forces recruiters to spend time cleaning records.</td>
+                        <td>Treats intake as verification, not just parsing. LinkedIn checks, visa and education verification, and AI-driven deduplication make candidate records reliable at scale.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="dimension-label">Candidate Engagement</span></td>
+                        <td>Allows bulk email/SMS/WhatsApp campaigns with templates. Effective, but engagement feels generic, and logs are spread out.</td>
+                        <td>Builds engagement into the flow. Every message—Outlook, Teams, WhatsApp, SMS—is AI-personalized and auto-logged for transparency. Recruiters focus on relationships, not admin.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="dimension-label">Search & Matching</span></td>
+                        <td>Boolean and AI ranking exist, but speed suffers in large databases. Rankings can be gamed with keyword stuffing.</td>
+                        <td>Cloud-scale semantic search with real-time recommendations. Results focus on context and relevance, giving leaders and recruiters faster, higher-quality matches.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="dimension-label">Onboarding</span></td>
+                        <td>Provides digital document collection and compliance, but workflows are rigid. Customizing for unique client or internal policies is difficult.</td>
+                        <td>Adaptive onboarding. Workflows can be tuned per client or role, with AI nudging users through steps, ensuring compliance while reducing friction.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="dimension-label">Analytics</span></td>
+                        <td>Shows recruiter KPIs, submission ratios, and source effectiveness. Reports are static and often delayed; advanced analysis requires external tools.</td>
+                        <td>Real-time dashboards plus predictive analytics—"likelihood of candidate placement" or "attrition risk." Leaders get foresight, not just hindsight.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="dimension-label">Market Focus</span></td>
+                        <td>Optimized for staffing agencies. Works well in volume-driven environments but feels narrow for enterprises or hybrid HR needs.</td>
+                        <td>Positioned as an enterprise talent ecosystem. Connects leadership, sales, recruiters, referrers, and candidates in one AI-mediated loop—bigger scope, broader impact.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Slide 4: The Bottom Line -->
+        <div class="slide">
+            <h2>The Bottom Line: Evolution vs Revolution</h2>
+            
+            <div class="comparison-grid">
+                <div class="highlight-box" style="background: linear-gradient(135deg, #fff5f5, #fed7d7); border-color: #fc8181;">
+                    <h3 style="color: #c53030;">Ceipal: Incremental Enhancement</h3>
+                    <p>Takes traditional recruiting workflows and makes them faster through automation and AI assistance. Perfect for agencies that need to scale existing processes.</p>
+                </div>
+
+                <div class="highlight-box" style="background: linear-gradient(135deg, #f0fff4, #c6f6d5); border-color: #68d391;">
+                    <h3 style="color: #22543d;">TEPS: Fundamental Reimagination</h3>
+                    <p>Rebuilds talent management from the ground up with AI at its core. Ideal for enterprises ready to transform how they engage with talent.</p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 50px; padding: 30px; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 15px; color: white;">
+                <h3 style="color: white; font-size: 2em; margin-bottom: 15px;">The Choice is Clear</h3>
+                <p style="font-size: 1.3em; line-height: 1.6;">
+                    Do you want to <strong style="color: #faf089;">track and automate</strong> what you're already doing?<br>
+                    Or are you ready to <strong style="color: #68d391;">verify, connect, and predict</strong> your way to better talent outcomes?
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function scrollToSlide(index) {
+            const slides = document.querySelectorAll('.slide');
+            const dots = document.querySelectorAll('.nav-dot');
+            
+            slides[index].scrollIntoView({ behavior: 'smooth', block: 'start' });
+            
+            dots.forEach(dot => dot.classList.remove('active'));
+            dots[index].classList.add('active');
+        }
+
+        // Update active dot on scroll
+        window.addEventListener('scroll', () => {
+            const slides = document.querySelectorAll('.slide');
+            const dots = document.querySelectorAll('.nav-dot');
+            
+            let currentSlide = 0;
+            slides.forEach((slide, index) => {
+                const rect = slide.getBoundingClientRect();
+                if (rect.top <= window.innerHeight / 2 && rect.bottom >= window.innerHeight / 2) {
+                    currentSlide = index;
+                }
+            });
+            
+            dots.forEach(dot => dot.classList.remove('active'));
+            if (dots[currentSlide]) {
+                dots[currentSlide].classList.add('active');
+            }
+        });
+
+        // Add hover effect to table rows
+        document.querySelectorAll('.comparison-table tr').forEach(row => {
+            row.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.02)';
+                this.style.transition = 'transform 0.3s ease';
+            });
+            row.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
